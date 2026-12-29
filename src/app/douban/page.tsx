@@ -385,7 +385,7 @@ function DoubanPageClient() {
               {getPageTitle()}
             </h1>
             <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400'>
-              来自豆瓣的精选内容
+              来自 TMDB 的精选内容
             </p>
           </div>
 
@@ -428,6 +428,7 @@ function DoubanPageClient() {
                       title={item.title}
                       poster={item.poster}
                       douban_id={item.id}
+                      media_type={item.media_type}
                       rate={item.rate}
                       year={item.year}
                       type={type === 'movie' ? 'movie' : ''} // 电影类型严格控制，tv 不控

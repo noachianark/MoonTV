@@ -87,7 +87,7 @@ function HomeClient() {
           setHotVarietyShows(varietyShowsData.list);
         }
       } catch (error) {
-        console.error('获取豆瓣数据失败:', error);
+        console.error('获取影视数据失败:', error);
       } finally {
         setLoading(false);
       }
@@ -252,6 +252,7 @@ function HomeClient() {
                             title={movie.title}
                             poster={movie.poster}
                             douban_id={movie.id}
+                            media_type={movie.media_type}
                             rate={movie.rate}
                             year={movie.year}
                             type='movie'
@@ -300,6 +301,7 @@ function HomeClient() {
                             title={show.title}
                             poster={show.poster}
                             douban_id={show.id}
+                            media_type={show.media_type}
                             rate={show.rate}
                             year={show.year}
                           />
@@ -347,6 +349,7 @@ function HomeClient() {
                             title={show.title}
                             poster={show.poster}
                             douban_id={show.id}
+                            media_type={show.media_type}
                             rate={show.rate}
                             year={show.year}
                           />
