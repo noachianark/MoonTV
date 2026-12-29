@@ -31,6 +31,7 @@ interface VideoCardProps {
   from: 'playrecord' | 'favorite' | 'search' | 'douban';
   currentEpisode?: number;
   douban_id?: string;
+  media_type?: 'movie' | 'tv';
   onDelete?: () => void;
   rate?: string;
   items?: SearchResult[];
@@ -50,6 +51,7 @@ export default function VideoCard({
   from,
   currentEpisode,
   douban_id,
+  media_type,
   onDelete,
   rate,
   items,
@@ -339,10 +341,16 @@ export default function VideoCard({
           </div>
         )}
 
-        {/* 豆瓣链接 */}
+        {/* 外部详情链接：推荐墙为 TMDB，搜索结果为豆瓣 */}
         {config.showDoubanLink && actualDoubanId && (
           <a
-            href={`https://movie.douban.com/subject/${actualDoubanId}`}
+            href={
+              from === 'douban'
+                ? `https://www.themoviedb.org/${
+                    media_type || 'movie'
+                  }/${actualDoubanId}`
+                : `https://movie.douban.com/subject/${actualDoubanId}`
+            }
             target='_blank'
             rel='noopener noreferrer'
             onClick={(e) => e.stopPropagation()}

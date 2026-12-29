@@ -96,13 +96,14 @@ export interface SearchResult {
   douban_id?: number;
 }
 
-// 豆瓣数据结构
+// 推荐墙数据结构（数据源已切换为 TMDB，命名沿用以兼容前端）
 export interface DoubanItem {
   id: string;
   title: string;
   poster: string;
   rate: string;
   year: string;
+  media_type?: 'movie' | 'tv';
 }
 
 export interface DoubanResult {

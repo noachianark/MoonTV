@@ -1577,7 +1577,7 @@ const SiteConfigComponent = ({ config }: { config: AdminConfig | null }) => {
             isD1Storage || isUpstashStorage ? 'opacity-50' : ''
           }`}
         >
-          豆瓣代理地址
+          豆瓣代理地址（已废弃）
           {isD1Storage && (
             <span className='ml-2 text-xs text-gray-500 dark:text-gray-400'>
               (D1 环境下请通过环境变量修改)
@@ -1609,7 +1609,8 @@ const SiteConfigComponent = ({ config }: { config: AdminConfig | null }) => {
           }`}
         />
         <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
-          用于代理豆瓣数据访问，解决跨域或访问限制问题。留空则使用服务端API。
+          数据源已切换为 TMDB（环境变量
+          TMDB_API_TOKEN），此设置不再生效，保留仅为兼容旧配置。
         </p>
       </div>
 
